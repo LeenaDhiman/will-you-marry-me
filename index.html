@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.page, .congrats {
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* ✅ BUTTON CONTAINER */
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+    position: relative; /* VERY IMPORTANT */
+}
+
+button {
+    font-size: 1.5rem;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+#yes {
+    background-color: #4CAF50;
+    color: white;
+}
+
+#no {
+    background-color: #f44336;
+    color: white;
+    position: static; /* ✅ DEFAULT = NORMAL */
+}
+
+/* SECOND SCREEN */
+.congrats {
+    display: none;
+    animation: fadeZoom 1.2s ease forwards;
+}
+
+.congrats h1 {
+    font-size: 4rem;
+}
+
+.congrats p {
+    font-size: 2rem;
+}
+
+.hurry-gif {
+    width: 220px;
+    margin-top: 25px;
+    border-radius: 20px;
+    animation: gifFade 1.2s ease forwards;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+@keyframes gifFade {
+    from { opacity: 0; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeZoom {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* HEARTS */
+.heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST SCREEN -->
+<div class="page" id="proposalPage">
+    <h1>Hi Paro,</h1>
+    <h1>💖 Will You Be My Valentine? 💖</h1>
+
+    <div class="button-container">
+        <button id="yes">YES</button>
+        <button id="no">NO</button>
+    </div>
+</div>
+
+<!-- SECOND SCREEN -->
+<div class="congrats" id="congratsPage">
+    <h1>🎉 YAY!!! 🎉</h1>
+    <p>💍 Best Decision Ever 💍</p>
+    <p>I’m so happy you said yes, I can’t even explain it properly. Asking you to be my Valentine meant a lot to me, and hearing your yes made my heart feel so full. You bring so much happiness, comfort, and love into my life, and I’m really grateful to have you. I’m excited to make beautiful memories together, laugh a lot, and celebrate us. Thank you for being you — my favorite person ❤️</p>
+    <p>✨ I LOVE YOU ❤️ ✨</p>
+
+    <img
+        src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif"
+        class="hurry-gif">
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const proposalPage = document.getElementById("proposalPage");
+const congratsPage = document.getElementById("congratsPage");
+
+/* NO runs ONLY on hover */
+noBtn.addEventListener("mouseenter", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * 300 + "px";
+    noBtn.style.top = Math.random() * 100 + "px";
+});
+
+/* YES click */
+yesBtn.addEventListener("click", () => {
+    proposalPage.style.display = "none";
+    congratsPage.style.display = "block";
+    startHearts();
+});
+
+/* Floating hearts */
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
